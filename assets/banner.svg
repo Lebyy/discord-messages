@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">discord-messages</title>
+  <desc id="desc">discord-messages: a lightweight message tracking framework for discord.js bots.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#091122"/><stop offset="55%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#312e81"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#c084fc"/></linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="50"/></filter>
+  </defs>
+  <rect width="1200" height="320" rx="28" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="27" fill="none" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="2"/>
+  <g opacity="0.45" filter="url(#blur)"><circle cx="900" cy="40" r="85" fill="#60a5fa"/><circle cx="1070" cy="280" r="100" fill="#c084fc"/></g>
+  <g transform="translate(64 52)">
+    <rect width="230" height="30" rx="15" fill="#bfdbfe" fill-opacity="0.12" stroke="#bfdbfe" stroke-opacity="0.35"/>
+    <circle cx="17" cy="15" r="5" fill="#60a5fa"/>
+    <text x="30" y="20" fill="#dbeafe" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">MONGODB MESSAGE COUNTS</text>
+    <text x="0" y="113" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="64" font-weight="750" letter-spacing="-2">discord-messages</text>
+    <text x="2" y="164" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24">A lightweight message tracking framework for discord.js bots.</text>
+  </g>
+  <g transform="translate(786 58)">
+    <rect width="350" height="204" rx="22" fill="#08111f" fill-opacity="0.8" stroke="#94a3b8" stroke-opacity="0.3"/>
+    <text x="24" y="34" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">SERVER SNAPSHOT</text>
+    <g transform="translate(24 58)">
+      <circle cx="13" cy="13" r="11" fill="url(#accent)"/><rect x="34" y="8" width="122" height="10" rx="5" fill="#e2e8f0" opacity="0.75"/><rect x="228" y="6" width="62" height="14" rx="7" fill="#0f766e"/><text x="259" y="17" text-anchor="middle" fill="#ccfbf1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10">128 msgs</text>
+    </g>
+    <g transform="translate(24 93)">
+      <circle cx="13" cy="13" r="11" fill="url(#accent)"/><rect x="34" y="8" width="98" height="10" rx="5" fill="#e2e8f0" opacity="0.65"/><rect x="228" y="6" width="62" height="14" rx="7" fill="#1d4ed8"/><text x="259" y="17" text-anchor="middle" fill="#dbeafe" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10">64 msgs</text>
+    </g>
+    <g transform="translate(24 128)">
+      <circle cx="13" cy="13" r="11" fill="url(#accent)"/><rect x="34" y="8" width="144" height="10" rx="5" fill="#e2e8f0" opacity="0.55"/><rect x="228" y="6" width="62" height="14" rx="7" fill="#7c3aed"/><text x="259" y="17" text-anchor="middle" fill="#ede9fe" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10">9 msgs</text>
+    </g>
+    <rect x="24" y="166" width="302" height="16" rx="8" fill="#0f172a" stroke="#94a3b8" stroke-opacity="0.2"/>
+    <rect x="24" y="166" width="196" height="16" rx="8" fill="url(#accent)" opacity="0.45"/>
+  </g>
+</svg>

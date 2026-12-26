@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="220" viewBox="0 0 1080 220" role="img" aria-labelledby="title desc">
+  <title id="title">discord-messages data flow</title>
+  <desc id="desc">A Discord message goes to appendMessage(), then to the MongoDB Messages model, then to fetch() or the leaderboard helpers.</desc>
+  <rect width="1080" height="220" rx="22" fill="#0b1220"/>
+  <rect x="1" y="1" width="1078" height="218" rx="21" fill="none" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="2"/>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <g transform="translate(34 48)"><rect width="226" height="124" rx="18" fill="#111c35" stroke="#60a5fa" stroke-opacity="0.55"/><text x="20" y="36" fill="#f8fafc" font-size="17" font-weight="700">Discord message</text><text x="20" y="66" fill="#cbd5e1" font-size="13">messageCreate</text><text x="20" y="88" fill="#94a3b8" font-size="12">user + guild</text></g>
+    <path d="M260 110 H300" stroke="#60a5fa" stroke-width="2.5"/><path d="M293 103 L300 110 L293 117" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+    <g transform="translate(300 48)"><rect width="236" height="124" rx="18" fill="#111c35" stroke="#60a5fa" stroke-opacity="0.55"/><text x="20" y="36" fill="#f8fafc" font-size="17" font-weight="700">appendMessage()</text><text x="20" y="66" fill="#cbd5e1" font-size="13">userId · guildId</text><text x="20" y="88" fill="#94a3b8" font-size="12">increment count</text></g>
+    <path d="M536 110 H576" stroke="#60a5fa" stroke-width="2.5"/><path d="M569 103 L576 110 L569 117" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+    <g transform="translate(576 48)"><rect width="226" height="124" rx="18" fill="#111c35" stroke="#a78bfa" stroke-opacity="0.65"/><text x="20" y="36" fill="#f8fafc" font-size="17" font-weight="700">MongoDB</text><text x="20" y="66" fill="#cbd5e1" font-size="13">Messages model</text><text x="20" y="88" fill="#94a3b8" font-size="12">userID · guildID</text></g>
+    <path d="M802 110 H842" stroke="#60a5fa" stroke-width="2.5"/><path d="M835 103 L842 110 L835 117" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+    <g transform="translate(842 48)"><rect width="206" height="124" rx="18" fill="#111c35" stroke="#60a5fa" stroke-opacity="0.55"/><text x="20" y="36" fill="#f8fafc" font-size="17" font-weight="700">Read API</text><text x="20" y="66" fill="#cbd5e1" font-size="13">fetch()</text><text x="20" y="88" fill="#94a3b8" font-size="12">leaderboard helpers</text></g>
+  </g>
+</svg>

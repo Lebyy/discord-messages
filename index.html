@@ -53,159 +53,77 @@
 
 
     <section>
-        <article><p align="center"><a href="https://nodei.co/npm/discord-messages/"><img src="https://nodei.co/npm/discord-messages.png"></a></p>
-<p align="center"><img src="https://img.shields.io/npm/v/discord-messages"> <img src="https://img.shields.io/github/repo-size/Lebyy/discord-messages"> <img src="https://img.shields.io/npm/l/discord-messages"> <img src="https://img.shields.io/github/contributors/Lebyy/discord-messages"> <img src="https://img.shields.io/github/package-json/dependency-version/Lebyy/discord-messages/mongoose"> <a href="https://discord.gg/pndumb6J3t"><img src="https://discordapp.com/api/guilds/815261972450115585/widget.png" alt="Discord server - https://discord.gg/pndumb6J3t"/></a> <a href="https://discord-messages.js.org"><img src="https://img.shields.io/badge/Documentation-Click%20here-blue" alt="Documentation - https://discord-messages.js.org"/></a></p>
-<h1>Discord-Messages</h1>
-<ul>
-<li>A lightweight and easy to use messages framework for discord bots, uses MongoDB.</li>
-<li>If you need help feel free to join our <a href="https://discord.gg/pndumb6J3t">discord server</a> to talk and help you with your code.</li>
-<li>If you encounter any of those fell free to open an issue in our <a href="https://github.com/Lebyy/discord-messages/issues">github repository</a>.</li>
-<li>TypeScript supported!</li>
-</ul>
-<h1>Download &amp; Update</h1>
-<p>You can download it from npm:</p>
-<pre class="prettyprint source lang-cli"><code>npm i discord-messages
+        <article><h1 align="center">discord-messages</h1>
+<p align="center">
+  <img src="assets/banner.svg" alt="discord-messages banner: a lightweight message tracking framework for discord.js bots" width="100%">
+</p>
+<p align="center">
+  <a href="https://www.npmjs.com/package/discord-messages"><img alt="npm version" src="https://img.shields.io/npm/v/discord-messages?style=for-the-badge"></a>
+  <a href="https://www.npmjs.com/package/discord-messages"><img alt="npm downloads" src="https://img.shields.io/npm/dt/discord-messages?style=for-the-badge"></a>
+  <a href="https://github.com/Lebyy/discord-messages/blob/master/LICENSE"><img alt="License: AGPL 3.0" src="https://img.shields.io/github/license/Lebyy/discord-messages?style=for-the-badge"></a>
+  <a href="https://github.com/Lebyy/discord-messages/graphs/contributors"><img alt="Contributors" src="https://img.shields.io/github/contributors/Lebyy/discord-messages?style=for-the-badge"></a>
+  <a href="https://discord-messages.js.org"><img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen?style=for-the-badge"></a>
+</p>
+<h2>📦 What it does</h2>
+<p>A lightweight message tracking framework for discord.js bots. It stores per-user, per-guild message counts in MongoDB and provides helpers for profiles and leaderboards.</p>
+<h2>🧭 Usage flow</h2>
+<p align="center">
+  <img src="assets/flow.svg" alt="Data flow: a Discord message goes to appendMessage(), then to the MongoDB Messages model, then to fetch() or the leaderboard helpers." width="100%">
+</p>
+<p>Each MongoDB document stores <code>userID</code>, <code>guildID</code>, <code>messages</code>, and <code>lastUpdated</code>.</p>
+<h2>🚀 Install</h2>
+<pre class="prettyprint source lang-sh"><code>npm i discord-messages
 </code></pre>
-<p>You can update to a newer version to receive updates using npm.</p>
-<pre class="prettyprint source lang-cli"><code>npm update discord-messages
+<p>To update the package later:</p>
+<pre class="prettyprint source lang-sh"><code>npm update discord-messages
 </code></pre>
-<h1>Setting Up</h1>
-<p>First things first, we include the module into the project.</p>
+<h2>⚙️ Setup</h2>
 <pre class="prettyprint source lang-js"><code>const Messages = require(&quot;discord-messages&quot;);
+
+await Messages.setURL(&quot;mongodb://...&quot;); // Run once per process.
 </code></pre>
-<p>After that, you need to provide a valid mongo database url, and set it. You can do so by:</p>
-<pre class="prettyprint source lang-js"><code>Messages.setURL(&quot;mongodb://...&quot;); // You only need to do this ONCE per process.
-</code></pre>
-<h1>Examples</h1>
-<p><em>Examples assume that you have setted up the module as presented in 'Setting Up' section.</em>
-<em>Following examples assume that your <code>Discord.Client</code> is called <code>client</code>.</em></p>
-<p><em>Following examples assume that your <code>client.on(&quot;message&quot;, message</code> is called <code>message</code>.</em></p>
-<p><em>Following example contains isolated code which you need to integrate in your own command handler.</em></p>
-<p><em>Following example assumes that you are able to write asynchronous code (use <code>await</code>).</em></p>
-<ul>
-<li><strong>Adding a message to user's database for each Message sent</strong></li>
-</ul>
+<p>TypeScript typings are included in <code>index.d.ts</code>.</p>
+<h2>💬 Examples</h2>
+<p><strong>Count a message</strong></p>
 <pre class="prettyprint source lang-js"><code>client.on(&quot;message&quot;, async (message) => {
   if (!message.guild) return;
   if (message.author.bot) return;
 
-  const AddMessage = await Messages.appendMessage(message.author.id, message.guild.id, 1);
+  await Messages.appendMessage(message.author.id, message.guild.id, 1);
 });
 </code></pre>
-<ul>
-<li><strong>Rank Command</strong></li>
-</ul>
-<pre class="prettyprint source lang-js"><code>const target = message.mentions.users.first() || message.author; // Grab the target.
+<p><strong>Read a user profile</strong></p>
+<pre class="prettyprint source lang-js"><code>const target = message.mentions.users.first() || message.author;
+const user = await Messages.fetch(target.id, message.guild.id);
 
-const user = await Messages.fetch(target.id, message.guild.id); // Selects the target from the database.
-
-if (!user) return message.channel.send(&quot;Seems like this user does not any messages so far...&quot;); // If there isnt such user in the database, we send a message in general.
-
-message.channel.send(`> **${target.tag}** currently has ${user.data.messages} message(s).`); // We show the message(s) count.
+if (!user) return message.channel.send(&quot;No messages found for this user.&quot;);
+message.channel.send(`> **${target.tag}** has ${user.data.messages} message(s).`);
 </code></pre>
+<p><strong>Read a leaderboard</strong></p>
+<pre class="prettyprint source lang-js"><code>const rows = await Messages.fetchLeaderboard(message.guild.id, 10);
+const ranked = await Messages.computeLeaderboard(client, rows, true);
+</code></pre>
+<h2>🧰 Methods</h2>
 <ul>
-<li><strong>Leaderboard Command</strong></li>
+<li><code>setURL</code>, <code>createUser</code>, <code>deleteUser</code></li>
+<li><code>appendMessage</code>, <code>setMessages</code>, <code>subtractMessages</code></li>
+<li><code>fetch</code>, <code>resetGuild</code></li>
+<li><code>fetchLeaderboard</code>, <code>computeLeaderboard</code></li>
 </ul>
-<pre class="prettyprint source lang-js"><code>const rawLeaderboard = await Messages.fetchLeaderboard(message.guild.id, 10); // We grab top 10 users with most message(s) in the current server.
-
-if (rawLeaderboard.length &lt; 1) return reply(&quot;Nobody's in leaderboard yet.&quot;);
-
-const leaderboard = await Messages.computeLeaderboard(client, rawLeaderboard, true); // We process the leaderboard.
-
-const lb = leaderboard.map(e => `${e.position}. ${e.username}#${e.discriminator}\nMessages Count: ${e.messages}`); // We map the outputs.
-
-message.channel.send(`**Leaderboard**:\n\n${lb.join(&quot;\n\n&quot;)}`);
-</code></pre>
-<p><em>Is time for you to get creative..</em></p>
-<h1>Methods</h1>
-<p><strong>createUser</strong></p>
-<p>Creates an entry in database for that user if it doesnt exist.</p>
-<pre class="prettyprint source lang-js"><code>Messages.createUser(&lt;UserID - String>, &lt;GuildID - String>);
-</code></pre>
+<h2>🔗 Links</h2>
 <ul>
-<li>Output:</li>
+<li><a href="https://discord-messages.js.org">Documentation</a></li>
+<li><a href="https://discord.gg/pndumb6J3t">Support Discord</a></li>
+<li><a href="https://www.npmjs.com/package/discord-messages">npm package</a></li>
+<li><a href="https://github.com/Lebyy/discord-messages/issues">Issues</a></li>
 </ul>
-<pre class="prettyprint source"><code>Promise&lt;Object>
-</code></pre>
-<p><strong>deleteUser</strong></p>
-<p>If the entry exists, it deletes it from database.</p>
-<pre class="prettyprint source lang-js"><code>Messages.deleteUser(&lt;UserID - String>, &lt;GuildID - String>);
-</code></pre>
+<h2>🙌 Credits</h2>
 <ul>
-<li>Output:</li>
+<li><a href="https://github.com/MrAugu/discord-xp">Discord-XP</a>, which the original README credits as the project that made discord-messages possible.</li>
+<li>Built by <strong>Lebyy</strong>.</li>
 </ul>
-<pre class="prettyprint source"><code>Promise&lt;Object>
-</code></pre>
-<p><strong>appendMessage</strong></p>
-<p>It adds a specified amount of messages to the current amount of messages for that user, in that guild. It creates a new user with that amount of messages, if there is no entry for that user.</p>
-<pre class="prettyprint source lang-js"><code>Messages.appendMessage(&lt;UserID - String>, &lt;GuildID - String>, &lt;Amount - Integer>);
-</code></pre>
-<ul>
-<li>Output:</li>
-</ul>
-<pre class="prettyprint source"><code>Promise&lt;Boolean>
-</code></pre>
-<p><strong>setMessage</strong></p>
-<p>It sets the messages to a specified amount and re-calculates the level.</p>
-<pre class="prettyprint source lang-js"><code>Messages.setMessages(&lt;UserID - String>, &lt;GuildID - String>, &lt;Amount - Integer>);
-</code></pre>
-<ul>
-<li>Output:</li>
-</ul>
-<pre class="prettyprint source"><code>Promise&lt;Boolean/Object>
-</code></pre>
-<p><strong>fetch</strong></p>
-<p>Retrives selected entry from the database, if it exists.</p>
-<pre class="prettyprint source lang-js"><code>Messages.fetch(&lt;UserID - String>, &lt;GuildID - String>, &lt;FetchPosition - Boolean>);
-</code></pre>
-<ul>
-<li>Output:</li>
-</ul>
-<pre class="prettyprint source"><code>Promise&lt;Object>
-</code></pre>
-<p><strong>subtractMessages</strong></p>
-<p>It removes a specified amount of messages to the current amount of messages for that user, in that guild.</p>
-<pre class="prettyprint source lang-js"><code>Messages.subtractMessages(&lt;UserID - String>, &lt;GuildID - String>, &lt;Amount - Integer>);
-</code></pre>
-<ul>
-<li>Output:</li>
-</ul>
-<pre class="prettyprint source"><code>Promise&lt;Boolean/Object>
-</code></pre>
-<p><strong>resetGuild</strong></p>
-<p>It deletes the entire guild's data.</p>
-<pre class="prettyprint source lang-js"><code>Messages.resetGuild(&lt;GuildID - String>);
-</code></pre>
-<ul>
-<li>Output:</li>
-</ul>
-<pre class="prettyprint source"><code>Promise&lt;Boolean/Object>
-</code></pre>
-<p><strong>fetchLeaderboard</strong></p>
-<p>It gets a specified amount of entries from the database, ordered from higgest to lowest within the specified limit of entries.</p>
-<pre class="prettyprint source lang-js"><code>Messages.fetchLeaderboard(&lt;GuildID - String>, &lt;Limit - Integer>);
-</code></pre>
-<ul>
-<li>Output:</li>
-</ul>
-<pre class="prettyprint source"><code>Promise&lt;Array [Objects]>
-</code></pre>
-<p><strong>computeLeaderboard</strong></p>
-<p>It returns a new array of object that include messages, guild id, user id, leaderboard position, username and discriminator.</p>
-<pre class="prettyprint source lang-js"><code>Messages.computeLeaderboard(&lt;Client - Discord.js Client>, &lt;Leaderboard - fetchLeaderboard output>, &lt;fetchUsers - boolean, disabled by default>);
-</code></pre>
-<ul>
-<li>Output:</li>
-</ul>
-<pre class="prettyprint source"><code>Promise&lt;Array [Objects]>
-</code></pre>
-<h1>Enjoying Discord-Messages?</h1>
-<p>Consider donating: https://www.buymeacoffee.com/lebyydev
-Thanks 😊</p>
-<h1>Credits</h1>
-<ul>
-<li><a href="https://github.com/MrAugu/discord-xp">Discord-XP</a> Discord-Messages wouldn't exist without them! Consider to check out Discord-XP package aswell and star the repo!</li>
-</ul></article>
+<h2>📝 License</h2>
+<p><a href="https://github.com/Lebyy/discord-messages/blob/master/LICENSE">AGPL 3.0</a></p></article>
     </section>
 
 
@@ -219,7 +137,7 @@ Thanks 😊</p>
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.4</a> using <a href="https://github.com/zyrouge/jsdoc-skyceil">Skyceil Theme</a>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> using <a href="https://github.com/zyrouge/jsdoc-skyceil">Skyceil Theme</a>
 </footer>
 
 <script>prettyPrint();</script>

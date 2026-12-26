@@ -7,7 +7,7 @@
 	"description": "A lightweight and easy to use message tracking framework for discord bots, uses MongoDB.",
 	"main": "index.js",
 	"dependencies": {
-		"mongoose": "^5.12.0"
+		"mongoose": "^6.13.13"
 	},
 	"devDependencies": {},
 	"repository": {

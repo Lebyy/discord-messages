@@ -21,11 +21,7 @@ class DiscordMessages {
     if (!dbUrl) throw new TypeError("A database url was not provided.");
 		if(mongoUrl) throw new TypeError("A database url was already configured.");
     mongoUrl = dbUrl;
-    return mongoose.connect(dbUrl, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-      useFindAndModify: false
-    });
+    return mongoose.connect(dbUrl);
   }
 
   /**

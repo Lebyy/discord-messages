@@ -1,4 +1,12 @@
 const assert = require("assert");
+
+const strictQueryWarnings = [];
+process.on("warning", (warning) => {
+  if (warning.name === "DeprecationWarning" && warning.message.includes("strictQuery")) {
+    strictQueryWarnings.push(warning.message);
+  }
+});
+
 const mongoose = require("mongoose");
 const DiscordMessages = require("../index.js");
 
@@ -23,6 +31,13 @@ async function main() {
     const fetched = await DiscordMessages.fetch(userId, guildId);
     assert(fetched && fetched.data, "fetch should return the saved user");
     assert.strictEqual(fetched.data.messages, 3, "fetch should return the stored message count");
+
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.strictEqual(
+      strictQueryWarnings.length,
+      0,
+      `Unexpected strictQuery warning: ${strictQueryWarnings.join("; ")}`
+    );
 
     console.log(JSON.stringify({
       mongoose: mongoose.version,
